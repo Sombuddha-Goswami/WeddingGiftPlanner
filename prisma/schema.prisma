@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PayoutProvider {
+  DIRECT_UPI
+  RAZORPAY_ROUTE
+  CASHFREE_SPLIT
+}
+
+enum WishlistItemStatus {
+  AVAILABLE
+  RESERVED_IN_PERSON
+  PURCHASED_ONLINE
+}
+
+enum GiftSource {
+  WISHLIST_ONLINE
+  WISHLIST_IN_PERSON
+  DIGITAL_SHAGUN
+  VENUE_DESK
+}
+
+enum GiftCategory {
+  CASH
+  PHYSICAL
+}
+
+enum WeddingSide {
+  BRIDE
+  GROOM
+  BOTH
+}
+
+enum PaymentStatus {
+  NA
+  PENDING
+  PAID
+  FAILED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  phone     String   @unique
+  name      String?
+  createdAt DateTime @default(now()) @map("created_at")
+  events    Event[]
+
+  @@map("users")
+}
+
+model Event {
+  id               String         @id @default(uuid())
+  userId           String         @map("user_id")
+  user             User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug             String         @unique
+  partner1Name     String         @map("partner1_name")
+  partner2Name     String         @map("partner2_name")
+  weddingDate      DateTime       @map("wedding_date")
+  city             String
+  coverImageUrl    String?        @map("cover_image_url")
+  welcomeNote      String?        @map("welcome_note")
+  wishlistEnabled  Boolean        @default(true) @map("wishlist_enabled")
+  shagunEnabled    Boolean        @default(true) @map("shagun_enabled")
+  upiId            String?        @map("upi_id")
+  payoutProvider   PayoutProvider @default(DIRECT_UPI) @map("payout_provider")
+  payoutAccountId  String?        @map("payout_account_id")
+  bankAccountLast4 String?        @map("bank_account_last4")
+  deskPinHash      String?        @map("desk_pin_hash")
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+
+  wishlistItems WishlistItem[]
+  giftEntries   GiftEntry[]
+
+  @@map("events")
+}
+
+model WishlistItem {
+  id          String             @id @default(uuid())
+  eventId     String             @map("event_id")
+  event       Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  title       String
+  imageUrl    String?            @map("image_url")
+  priceInr    Int?               @map("price_inr")
+  productUrl  String?            @map("product_url")
+  status      WishlistItemStatus @default(AVAILABLE)
+  sortOrder   Int                @default(0) @map("sort_order")
+  createdAt   DateTime           @default(now()) @map("created_at")
+
+  giftEntries GiftEntry[]
+
+  @@index([eventId])
+  @@map("wishlist_items")
+}
+
+model GiftEntry {
+  id              String        @id @default(uuid())
+  eventId         String        @map("event_id")
+  event           Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  source          GiftSource
+  category        GiftCategory
+  wishlistItemId  String?       @map("wishlist_item_id")
+  wishlistItem    WishlistItem? @relation(fields: [wishlistItemId], references: [id], onDelete: SetNull)
+  guestName       String        @map("guest_name")
+  guestPhone      String?       @map("guest_phone")
+  guestRelation   String?       @map("guest_relation")
+  side            WeddingSide   @default(BOTH)
+  amountInr       Int?          @map("amount_inr")
+  itemDescription String?       @map("item_description")
+  blessingNote    String?       @map("blessing_note")
+  photoUrl        String?       @map("photo_url")
+  paymentStatus   PaymentStatus @default(NA) @map("payment_status")
+  paymentRef      String?       @map("payment_ref")
+  thankYouSent    Boolean       @default(false) @map("thank_you_sent")
+  thankYouSentAt  DateTime?     @map("thank_you_sent_at")
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  @@index([eventId, createdAt])
+  @@map("gift_entries")
+}
