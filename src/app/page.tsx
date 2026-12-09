@@ -87,11 +87,11 @@ export default function HomePage() {
       <header className="border-b border-[#EADBC8] bg-white/80 backdrop-blur sticky top-0 z-20">
         <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="h-8 w-8 rounded-lg bg-[#8B1E3F] text-white flex items-center justify-center font-bold">
-              ॐ
+            <span className="h-8 w-8 rounded-lg bg-[#8B1E3F] text-white flex items-center justify-center">
+              <Gift className="w-4 h-4" />
             </span>
             <span className="font-bold text-lg tracking-tight text-[#8B1E3F]">
-              ShagunBox
+              Upahaar
             </span>
           </div>
           <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">

@@ -169,7 +169,7 @@ export default function SetupPage() {
       <header className="border-b border-[#EADBC8] bg-white sticky top-0 z-20">
         <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="font-bold text-[#8B1E3F]">ShagunBox Setup</span>
+            <span className="font-bold text-[#8B1E3F]">Upahaar Setup</span>
             {slug && (
               <Link
                 href="/dashboard"

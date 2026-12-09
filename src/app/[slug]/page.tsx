@@ -248,7 +248,7 @@ function GuestMicrositeContent({
         )}
         <div className="relative max-w-2xl mx-auto px-4 py-10 md:py-14 text-center space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Shubh Vivah
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Wedding Celebration
           </div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
             {coupleNames}

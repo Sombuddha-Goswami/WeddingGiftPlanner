@@ -31,7 +31,7 @@ export function buildWhatsAppThankYouUrl(params: {
   giftLabel: string;
   coupleNames: string;
 }): string {
-  const message = `Namaste ${params.guestName} ji! 🙏 Thank you so much for your warm blessings and ${params.giftLabel} at our wedding. Your presence & love mean the world to us! — ${params.coupleNames}`;
+  const message = `Dear ${params.guestName}, thank you so much for your warm wishes and ${params.giftLabel} at our wedding. Your presence & love mean the world to us! — ${params.coupleNames}`;
   const digits = (params.phone || "").replace(/\D/g, "");
   const waNumber =
     digits.length === 10 ? `91${digits}` : digits.length >= 11 ? digits : "";
@@ -53,5 +53,5 @@ export function buildWhatsAppInviteMessage(params: {
     month: "long",
     year: "numeric",
   });
-  return `Namaste! 🙏 With the blessings of our families, ${params.partner1} & ${params.partner2} are tying the knot on ${formattedDate} in ${params.city}.\n\nYour presence is the greatest gift! If you'd like to view our curated wedding wishlist or send digital Shagun blessings, visit our wedding page:\n${params.micrositeUrl}`;
+  return `Warm greetings! With the love and blessings of our families, ${params.partner1} & ${params.partner2} are tying the knot on ${formattedDate} in ${params.city}.\n\nYour presence is the greatest gift! If you'd like to view our curated wedding wishlist or send a digital Shagun gift, visit our wedding page:\n${params.micrositeUrl}`;
 }
